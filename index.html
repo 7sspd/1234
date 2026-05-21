@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor Offline de Documentos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1>
+                <span class="logo">DOC</span>
+                Conversor Offline
+            </h1>
+            <p class="subtitle">
+                Convierte tus archivos directamente en el navegador.
+                <strong>100% privado</strong> &mdash; ningun archivo sale de tu equipo.
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tabs" role="tablist">
+            <button class="tab active" data-tab="pdf-to-word" role="tab">PDF &rarr; Word</button>
+            <button class="tab" data-tab="word-to-pdf" role="tab">Word &rarr; PDF</button>
+            <button class="tab" data-tab="pdf-to-md" role="tab">PDF &rarr; Markdown</button>
+            <button class="tab" data-tab="word-to-md" role="tab">Word &rarr; Markdown</button>
+            <button class="tab" data-tab="excel-to-csv" role="tab">Excel &rarr; CSV</button>
+        </nav>
+
+        <!-- PDF to Word -->
+        <section class="panel active" id="pdf-to-word">
+            <h2>Convertir PDF a Word (.docx)</h2>
+            <p class="hint">Extrae el texto del PDF y lo guarda como documento Word editable.
+                <em>Nota:</em> imagenes y formato complejo no se preservan.</p>
+            <div class="dropzone" data-input="pdfToWordInput">
+                <input type="file" id="pdfToWordInput" accept=".pdf,application/pdf">
+                <p class="dz-text">Arrastra un PDF aqui o haz clic para seleccionar</p>
+            </div>
+            <div class="actions">
+                <button id="btnPdfToWord" class="btn primary" disabled>Convertir a Word</button>
+            </div>
+            <div class="status" id="statusPdfToWord"></div>
+        </section>
+
+        <!-- Word to PDF -->
+        <section class="panel" id="word-to-pdf">
+            <h2>Convertir Word a PDF</h2>
+            <p class="hint">Convierte un documento .docx a PDF preservando el texto y los estilos basicos.</p>
+            <div class="dropzone" data-input="wordToPdfInput">
+                <input type="file" id="wordToPdfInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                <p class="dz-text">Arrastra un .docx aqui o haz clic para seleccionar</p>
+            </div>
+            <div class="actions">
+                <button id="btnWordToPdf" class="btn primary" disabled>Convertir a PDF</button>
+            </div>
+            <div class="status" id="statusWordToPdf"></div>
+            <div class="preview" id="previewWordToPdf" hidden></div>
+        </section>
+
+        <!-- PDF to Markdown -->
+        <section class="panel" id="pdf-to-md">
+            <h2>Convertir PDF a Markdown</h2>
+            <p class="hint">Extrae el texto del PDF y lo formatea como Markdown.</p>
+            <div class="dropzone" data-input="pdfToMdInput">
+                <input type="file" id="pdfToMdInput" accept=".pdf,application/pdf">
+                <p class="dz-text">Arrastra un PDF aqui o haz clic para seleccionar</p>
+            </div>
+            <div class="actions">
+                <button id="btnPdfToMd" class="btn primary" disabled>Convertir a Markdown</button>
+                <button id="btnDownloadPdfMd" class="btn secondary" disabled>Descargar .md</button>
+            </div>
+            <div class="status" id="statusPdfToMd"></div>
+            <textarea id="outputPdfMd" class="output" placeholder="El Markdown generado aparecera aqui..." readonly></textarea>
+        </section>
+
+        <!-- Word to Markdown -->
+        <section class="panel" id="word-to-md">
+            <h2>Convertir Word a Markdown</h2>
+            <p class="hint">Convierte un .docx a Markdown preservando encabezados, listas, negritas, etc.</p>
+            <div class="dropzone" data-input="wordToMdInput">
+                <input type="file" id="wordToMdInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                <p class="dz-text">Arrastra un .docx aqui o haz clic para seleccionar</p>
+            </div>
+            <div class="actions">
+                <button id="btnWordToMd" class="btn primary" disabled>Convertir a Markdown</button>
+                <button id="btnDownloadWordMd" class="btn secondary" disabled>Descargar .md</button>
+            </div>
+            <div class="status" id="statusWordToMd"></div>
+            <textarea id="outputWordMd" class="output" placeholder="El Markdown generado aparecera aqui..." readonly></textarea>
+        </section>
+
+        <!-- Excel to CSV -->
+        <section class="panel" id="excel-to-csv">
+            <h2>Convertir Excel a CSV</h2>
+            <p class="hint">Convierte cualquier hoja de calculo (.xlsx, .xls, .ods) a CSV.
+                Si tiene varias hojas, podras elegir cual exportar.</p>
+            <div class="dropzone" data-input="excelInput">
+                <input type="file" id="excelInput" accept=".xlsx,.xls,.ods,.csv">
+                <p class="dz-text">Arrastra una hoja de calculo aqui o haz clic para seleccionar</p>
+            </div>
+            <div class="row" id="sheetSelectorRow" hidden>
+                <label for="sheetSelector">Hoja:</label>
+                <select id="sheetSelector"></select>
+            </div>
+            <div class="actions">
+                <button id="btnExcelToCsv" class="btn primary" disabled>Convertir a CSV</button>
+                <button id="btnDownloadCsv" class="btn secondary" disabled>Descargar .csv</button>
+            </div>
+            <div class="status" id="statusExcelToCsv"></div>
+            <textarea id="outputCsv" class="output" placeholder="El CSV generado aparecera aqui..." readonly></textarea>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>
+                Todas las conversiones ocurren en tu navegador.
+                Funciona sin conexion una vez cargada la pagina.
+            </p>
+            <p class="libs-status" id="libsStatus">Cargando librerias...</p>
+        </div>
+    </footer>
+
+    <!-- Librerias: si existe libs/ local se usa, si no se cae a CDN -->
+    <script>
+        // Helper para cargar scripts: intenta local, luego CDN
+        window.__loadScript = function (localSrc, cdnSrc) {
+            return new Promise(function (resolve, reject) {
+                var s = document.createElement('script');
+                s.src = localSrc;
+                s.onload = function () { resolve('local'); };
+                s.onerror = function () {
+                    var c = document.createElement('script');
+                    c.src = cdnSrc;
+                    c.onload = function () { resolve('cdn'); };
+                    c.onerror = function () { reject(new Error('No se pudo cargar ' + localSrc)); };
+                    document.head.appendChild(c);
+                };
+                document.head.appendChild(s);
+            });
+        };
+    </script>
+    <script>
+        (async function () {
+            var status = document.getElementById('libsStatus');
+            try {
+                // pdf.js (rastreamos si cargo local o CDN para usar el worker correcto)
+                var pdfSource = await window.__loadScript(
+                    'libs/pdf.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.js'
+                );
+                if (window.pdfjsLib) {
+                    var workerSrc = pdfSource === 'local'
+                        ? 'libs/pdf.worker.min.js'
+                        : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js';
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
+                }
+                // mammoth (DOCX -> HTML/Markdown)
+                await window.__loadScript(
+                    'libs/mammoth.browser.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.7.0/mammoth.browser.min.js'
+                );
+                // docx (crear DOCX)
+                await window.__loadScript(
+                    'libs/docx.umd.min.js',
+                    'https://unpkg.com/docx@8.5.0/build/index.umd.min.js'
+                );
+                // jsPDF + html2canvas (Word -> PDF)
+                await window.__loadScript(
+                    'libs/jspdf.umd.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+                );
+                await window.__loadScript(
+                    'libs/html2canvas.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+                );
+                // SheetJS (Excel)
+                await window.__loadScript(
+                    'libs/xlsx.full.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+                );
+                // FileSaver
+                await window.__loadScript(
+                    'libs/FileSaver.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js'
+                );
+
+                status.textContent = 'Librerias listas. Ya puedes convertir archivos.';
+                status.classList.add('ok');
+                // Cargar logica principal
+                var app = document.createElement('script');
+                app.src = 'js/app.js';
+                document.body.appendChild(app);
+            } catch (err) {
+                status.textContent = 'Error cargando librerias: ' + err.message;
+                status.classList.add('error');
+            }
+        })();
+    </script>
+</body>
+</html>
